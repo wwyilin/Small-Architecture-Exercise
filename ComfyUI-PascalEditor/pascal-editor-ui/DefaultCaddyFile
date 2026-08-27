@@ -1,0 +1,51 @@
+:8000 {
+    root * .
+
+    # 禁止访问敏感路径
+    @unsafePath {
+      path /.git/* /node_modules/* /vendor/* /.venv/*
+    }
+    respond @unsafePath 404
+
+    # ============ /pascal-editor 前缀资源（Next.js 导出路径） ============
+    @peditor {
+        path /pascal-editor/*
+    }
+    handle @peditor {
+        uri strip_prefix /pascal-editor
+
+        @staticAssets {
+          path *.css *.js *.png *.jpg *.jpeg *.gif *.svg *.ico *.webp *.ktx2 *.wasm *.hdr *.glb *.gltf *.mp3 *.ttf *.woff *.woff2 *.json
+        }
+        @htmlFiles {
+          path *.html
+        }
+        header @staticAssets Cache-Control "public, max-age=31536000, immutable"
+        header @htmlFiles Cache-Control "no-cache, no-store, must-revalidate"
+        header @htmlFiles Pragma "no-cache"
+        header @htmlFiles Expires "0"
+        file_server
+        try_files {path} {path}.html {path}/index.html 404.html index.html
+    }
+
+    # ============ 根页面 + 资产根目录（/icons /items /material /audios /fonts /hdri /demos） ============
+    handle {
+        @staticAssets {
+          path *.css *.js *.png *.jpg *.jpeg *.gif *.svg *.ico *.webp *.ktx2 *.wasm *.hdr *.glb *.gltf *.mp3 *.ttf *.woff *.woff2 *.json
+        }
+        @htmlFiles {
+          path *.html
+        }
+        header @staticAssets Cache-Control "public, max-age=31536000, immutable"
+        header @htmlFiles Cache-Control "no-cache, no-store, must-revalidate"
+        header @htmlFiles Pragma "no-cache"
+        header @htmlFiles Expires "0"
+        header Cache-Control "public, max-age=3600"
+        file_server
+        try_files {path} {path}.html {path}/index.html 404.html index.html
+    }
+
+    log {
+      output stderr
+    }
+}

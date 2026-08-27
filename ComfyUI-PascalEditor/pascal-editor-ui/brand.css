@@ -1,0 +1,52 @@
+/* ============================================================
+   Small Architecture Exercise — 品牌主题覆盖层
+   设计语言：Obviously design system（单色 + 单紫）
+   唯一强调色 #7451f2 · 扁平无渐变 · 克制圆角 4px
+   ============================================================ */
+:root {
+  --background: #ffffff;
+  --foreground: #272727;
+  --card: #ffffff;
+  --card-foreground: #272727;
+  --popover: #ffffff;
+  --popover-foreground: #272727;
+  --primary: #7451f2;
+  --primary-foreground: #ffffff;
+  --secondary: #f6f6f6;
+  --secondary-foreground: #272727;
+  --muted: #f6f6f6;
+  --muted-foreground: #858585;
+  --accent: #f6f6f6;
+  --accent-foreground: #272727;
+  --destructive: #e40014;
+  --border: #e0e0e0;
+  --input: #e0e0e0;
+  --ring: #7451f2;
+  --radius: 0.25rem;
+}
+
+/* 深色模式：保留单紫强调，背景使用 Obviously 近黑 */
+.dark {
+  --background: #141414;
+  --foreground: #f6f6f6;
+  --card: #1a1a1a;
+  --card-foreground: #f6f6f6;
+  --popover: #1a1a1a;
+  --popover-foreground: #f6f6f6;
+  --primary: #7451f2;
+  --primary-foreground: #ffffff;
+  --secondary: #232323;
+  --secondary-foreground: #f6f6f6;
+  --muted: #232323;
+  --muted-foreground: #a69ea7;
+  --accent: #232323;
+  --accent-foreground: #f6f6f6;
+  --border: #2e2e2e;
+  --input: #2e2e2e;
+  --ring: #7451f2;
+}
+
+/* 品牌化强调细节：主按钮、选中态、焦点环统一紫色 */
+[data-state="active"] {
+  color: var(--primary);
+}

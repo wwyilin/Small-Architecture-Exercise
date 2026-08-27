@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 64">
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="#7451f2"/>
+  <path d="M14 33 L32 15 L50 33" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="17" y="32" width="30" height="21" rx="2" fill="#fff"/>
+  <rect x="27" y="41" width="10" height="12" rx="1" fill="#7451f2"/>
+  <text x="76" y="33" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="400" fill="#272727">Small Architecture</text>
+  <text x="76" y="51" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#5d5d5d">轻松构建 · 休闲时光</text>
+</svg>

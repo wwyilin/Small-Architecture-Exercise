@@ -1,0 +1,31 @@
+# veFaaS 上传排除项
+# 注意：ComfyUI-PascalEditor/pascal-editor-ui 是网站必需资源，不能排除
+
+# 版本控制
+.git/
+.svn/
+.hg/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# 无关目录（不上传）
+homepage/
+output/
+ComfyUI-PascalEditor/node_modules/
+ComfyUI-PascalEditor/.git/
+ComfyUI-PascalEditor/docs/
+ComfyUI-PascalEditor/src/
+ComfyUI-PascalEditor/js/
+
+# IDE / 系统
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# veFaaS CLI config
+.vefaas/

@@ -1,0 +1,15 @@
+[project]
+name = "Small-Architecture-Exercise"
+description = "轻松愉快地构建一个小的建筑，满足你的休闲时光"
+version = "1.0.0"
+license = {file = "LICENSE"}
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/wwyilin/Small-Architecture-Exercise"
+
+[tool.comfy]
+PublisherId = "wwyilin"
+DisplayName = "Small Architecture Exercise"
+Icon = ""
+includes = ['js']

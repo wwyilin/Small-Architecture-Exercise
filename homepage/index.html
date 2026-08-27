@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>王依林 · Wood Wang — AI Product Manager</title>
+  <meta name="description" content="王依林 (Wood Wang) · AI Product Manager 个人主页：AI 产品 0-1 落地 · 3D×AI 开源项目作者">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏗️</text></svg>">
+  <style>
+    /* ============================================================
+       Apple 设计系统风格令牌（参考 Apple 官网设计语言）
+       ============================================================ */
+    :root {
+      --bg: #f5f5f7;
+      --card: #ffffff;
+      --text: #1d1d1f;
+      --text-2: #6e6e73;
+      --text-3: #86868b;
+      --nav-text: #333336;
+      --link: #0066cc;
+      --accent: #0071e3;
+      --border: #d2d2d7;
+      --radius-card: 28px;
+      --radius-tile: 18px;
+      --radius-pill: 980px;
+      --gradient: linear-gradient(135deg, #2997ff 0%, #0071e3 45%, #5856d6 100%);
+      --nav-bg: rgba(245, 245, 247, 0.72);
+      --shadow-card: 0 1px 0 rgba(0, 0, 0, 0.02);
+      --shadow-hover: 0 12px 32px rgba(0, 0, 0, 0.08);
+      --shadow-icon: 0 12px 32px rgba(0, 113, 227, 0.28), 0 2px 8px rgba(0, 0, 0, 0.06);
+      --btn-shadow: 0 4px 16px rgba(0, 113, 227, 0.3);
+      --tile-1: #e8f2ff; --tile-2: #f0ecff; --tile-3: #e6f6f0; --tile-4: #fff1e8;
+      --tag-bg: #f0f0f2;
+      --tag-blue-bg: #e8f2ff; --tag-blue-text: #0066cc;
+      --thumb-1: linear-gradient(135deg, #2997ff, #0071e3);
+      --thumb-2: linear-gradient(135deg, #bf5af2, #5856d6);
+      --thumb-3: linear-gradient(135deg, #30d158, #0aa33c);
+      --overlay-bg: rgba(0, 0, 0, 0.4);
+      --blob-1: rgba(0, 113, 227, 0.26);
+      --blob-2: rgba(88, 86, 214, 0.20);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #000000;
+        --card: #1d1d1f;
+        --text: #f5f5f7;
+        --text-2: #a1a1a6;
+        --text-3: #86868b;
+        --nav-text: #f5f5f7;
+        --link: #2997ff;
+        --accent: #2997ff;
+        --border: #424245;
+        --gradient: linear-gradient(135deg, #64d2ff 0%, #2997ff 45%, #bf5af2 100%);
+        --nav-bg: rgba(0, 0, 0, 0.72);
+        --shadow-card: none;
+        --shadow-hover: 0 12px 32px rgba(0, 0, 0, 0.5);
+        --shadow-icon: 0 12px 32px rgba(41, 151, 255, 0.35), 0 2px 8px rgba(0, 0, 0, 0.4);
+        --btn-shadow: 0 4px 16px rgba(41, 151, 255, 0.4);
+        --tile-1: #123052; --tile-2: #2b2450; --tile-3: #113528; --tile-4: #4a2c1a;
+        --tag-bg: #2c2c2e;
+        --tag-blue-bg: #123052; --tag-blue-text: #66bbff;
+        --thumb-1: linear-gradient(135deg, #0071e3, #5856d6);
+        --thumb-2: linear-gradient(135deg, #af52de, #5e5ce6);
+        --thumb-3: linear-gradient(135deg, #30d158, #248a3d);
+        --overlay-bg: rgba(0, 0, 0, 0.7);
+        --blob-1: rgba(0, 113, 227, 0.35);
+        --blob-2: rgba(88, 86, 214, 0.28);
+      }
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro SC", "SF Pro Text", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background .3s ease, color .3s ease;
+    }
+    ::selection { background: rgba(0, 113, 227, .2); }
+
+    /* ---------- 导航 ---------- */
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border);
+      transition: background .3s ease;
+    }
+    .nav-inner {
+      max-width: 1000px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 22px; height: 52px;
+    }
+    .nav-brand { font-size: 15px; font-weight: 600; color: var(--nav-text); letter-spacing: .2px; text-decoration: none; }
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-links a {
+      color: var(--nav-text); text-decoration: none;
+      font-size: 13px; padding: 6px 12px; border-radius: var(--radius-pill);
+      transition: background .2s;
+    }
+    .nav-links a:hover { background: var(--tag-bg); }
+    .edit-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      margin-left: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-2);
+      font-size: 12.5px; font-family: inherit;
+      padding: 5px 13px; border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .edit-btn:hover { color: var(--accent); border-color: var(--accent); background: var(--tag-blue-bg); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative;
+      text-align: center;
+      padding: 110px 24px 70px;
+      overflow: hidden;
+    }
+    .hero::before, .hero::after {
+      content: ""; position: absolute; border-radius: 50%; filter: blur(90px); z-index: 0;
+    }
+    .hero::before { width: 460px; height: 460px; background: var(--blob-1); top: -160px; left: 50%; transform: translateX(-140%); animation: blobFloat 16s ease-in-out infinite; }
+    .hero::after { width: 420px; height: 420px; background: var(--blob-2); top: -120px; left: 50%; transform: translateX(60%); animation: blobFloat 20s ease-in-out infinite reverse; }
+    @keyframes blobFloat {
+      0%, 100% { transform: translateX(-140%) translateY(0) scale(1); }
+      50% { transform: translateX(-120%) translateY(30px) scale(1.1); }
+    }
+    .hero > * { position: relative; z-index: 1; }
+    .hero-avatar {
+      width: 96px; height: 96px; margin: 0 auto 24px;
+      border-radius: 50%;
+      background: var(--gradient);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 44px; color: #fff;
+      box-shadow: var(--shadow-icon);
+    }
+    .hero h1 {
+      font-size: clamp(40px, 6vw, 56px);
+      font-weight: 700; letter-spacing: -.5px;
+      background: var(--gradient);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent; color: transparent;
+    }
+    .hero .role {
+      font-size: 22px; font-weight: 600; color: var(--text);
+      margin-top: 10px;
+    }
+    .hero .bio { max-width: 560px; margin: 16px auto 30px; color: var(--text-2); font-size: 16px; }
+    .hero-actions { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: inherit; font-size: 15px;
+      padding: 12px 26px; border-radius: var(--radius-pill);
+      text-decoration: none; cursor: pointer;
+      border: 1px solid transparent;
+      transition: all .25s var(--ease);
+    }
+    .btn-primary { background: var(--accent); color: #fff; box-shadow: var(--btn-shadow); }
+    .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.08); box-shadow: 0 8px 24px rgba(0, 113, 227, .4); }
+    .btn-ghost { background: transparent; border-color: var(--border); color: var(--text); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); background: var(--tag-blue-bg); }
+
+    /* ---------- 通用 section ---------- */
+    main { max-width: 1000px; margin: 0 auto; padding: 0 22px; }
+    .section { padding: 60px 0 10px; }
+    .section-head { text-align: center; margin-bottom: 40px; }
+    .section-head .eyebrow {
+      font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--text-3); font-weight: 600;
+    }
+    .section-head h2 { font-size: 34px; font-weight: 700; letter-spacing: -.3px; margin-top: 6px; }
+    .section-head p { color: var(--text-2); margin-top: 8px; font-size: 15px; }
+
+    /* ---------- 关于 ---------- */
+    .about-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 36px 34px;
+      box-shadow: var(--shadow-card);
+      transition: box-shadow .3s ease, transform .3s ease;
+    }
+    .about-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-3px); }
+    .about-card p { color: var(--text-2); font-size: 15.5px; margin-bottom: 14px; }
+    .about-card p:last-child { margin-bottom: 0; }
+    .about-card strong { color: var(--text); }
+
+    /* ---------- 技能 ---------- */
+    .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .skill-tile {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-tile);
+      padding: 26px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+      transition: all .3s var(--ease);
+    }
+    .skill-tile:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
+    .skill-icon {
+      width: 56px; height: 56px; margin: 0 auto 14px;
+      border-radius: 18px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px;
+    }
+    .skill-tile:nth-child(1) .skill-icon { background: var(--tile-1); }
+    .skill-tile:nth-child(2) .skill-icon { background: var(--tile-2); }
+    .skill-tile:nth-child(3) .skill-icon { background: var(--tile-3); }
+    .skill-tile:nth-child(4) .skill-icon { background: var(--tile-4); }
+    .skill-tile h3 { font-size: 15.5px; margin-bottom: 6px; }
+    .skill-tile p { font-size: 13px; color: var(--text-2); }
+
+    /* ---------- 项目 ---------- */
+    .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 30px 26px;
+      box-shadow: var(--shadow-card);
+      transition: all .3s var(--ease);
+      display: flex; flex-direction: column;
+    }
+    .project-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
+    .project-thumb {
+      height: 130px; border-radius: var(--radius-tile);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 44px; margin-bottom: 18px;
+    }
+    .project-card:nth-child(1) .project-thumb { background: var(--thumb-1); }
+    .project-card:nth-child(2) .project-thumb { background: var(--thumb-2); }
+    .project-card:nth-child(3) .project-thumb { background: var(--thumb-3); }
+    .project-card h3 { font-size: 18px; margin-bottom: 8px; }
+    .project-card .desc { color: var(--text-2); font-size: 13.5px; flex: 1; }
+    .project-tags { display: flex; gap: 6px; margin: 14px 0 18px; flex-wrap: wrap; }
+    .tag {
+      font-size: 11.5px; font-weight: 500;
+      padding: 4px 12px; border-radius: var(--radius-pill);
+      background: var(--tag-bg); color: var(--text-2);
+    }
+    .tag.blue { background: var(--tag-blue-bg); color: var(--tag-blue-text); }
+    .project-links { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    /* ---------- 平台 ---------- */
+    .platforms-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .platform-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-tile);
+      padding: 26px 20px;
+      text-align: center;
+      text-decoration: none;
+      color: var(--text);
+      box-shadow: var(--shadow-card);
+      transition: all .3s var(--ease);
+      display: block;
+    }
+    .platform-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); border-color: var(--accent); }
+    .platform-card .pf-icon { font-size: 30px; margin-bottom: 10px; }
+    .platform-card .pf-name { font-size: 14px; font-weight: 600; }
+    .platform-card .pf-desc { font-size: 12.5px; color: var(--text-3); margin-top: 4px; }
+
+    /* ---------- 联系 ---------- */
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 44px 30px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+    .contact-card h3 { font-size: 26px; font-weight: 700; }
+    .contact-card p { color: var(--text-2); margin: 10px 0 26px; font-size: 15px; }
+    .contact-row { display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; }
+    .contact-item { color: var(--link); text-decoration: none; font-size: 14.5px; transition: color .2s; }
+    .contact-item:hover { color: var(--accent-hover, #0077ed); text-decoration: underline; }
+
+    /* ---------- 页脚 ---------- */
+    .footer { text-align: center; padding: 60px 24px 40px; color: var(--text-3); font-size: 12.5px; }
+    .footer a { color: var(--text-3); text-decoration: none; }
+    .footer a:hover { color: var(--link); }
+
+    /* ---------- 编辑面板（模态框） ---------- */
+    .modal { position: fixed; inset: 0; z-index: 200; display: none; }
+    .modal.open { display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .modal-backdrop { position: absolute; inset: 0; background: var(--overlay-bg); backdrop-filter: blur(6px); }
+    .modal-box {
+      position: relative;
+      width: 100%; max-width: 720px; max-height: 86vh;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, .5);
+      display: flex; flex-direction: column;
+      overflow: hidden;
+      animation: modalIn .3s var(--ease);
+    }
+    @keyframes modalIn { from { opacity: 0; transform: translateY(24px) scale(.97); } to { opacity: 1; transform: none; } }
+    .modal-head {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-head h3 { font-size: 17px; }
+    .modal-head .close { background: none; border: none; font-size: 20px; color: var(--text-2); cursor: pointer; padding: 4px 8px; border-radius: 8px; }
+    .modal-head .close:hover { background: var(--tag-bg); color: var(--text); }
+    .modal-body { padding: 22px 24px; overflow-y: auto; flex: 1; }
+    .field { margin-bottom: 16px; }
+    .field label { display: block; font-size: 12.5px; font-weight: 600; color: var(--text-2); margin-bottom: 6px; }
+    .field input, .field textarea {
+      width: 100%;
+      font-family: inherit; font-size: 14px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card);
+      color: var(--text);
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .field input:focus, .field textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0, 113, 227, .15); }
+    .field textarea { resize: vertical; min-height: 70px; }
+    .field-hint { font-size: 11.5px; color: var(--text-3); margin-top: 4px; }
+    .modal-foot {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 16px 24px;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .modal-foot .left { display: flex; gap: 8px; }
+    .modal-foot .right { display: flex; gap: 8px; }
+    .btn-sm { padding: 9px 18px; font-size: 13.5px; }
+
+    /* ---------- 响应式 ---------- */
+    @media (max-width: 860px) {
+      .skills-grid, .platforms-grid { grid-template-columns: repeat(2, 1fr); }
+      .projects-grid { grid-template-columns: 1fr; }
+      .nav-links a { display: none; }
+      .nav-links .edit-btn { display: inline-flex; }
+    }
+    @media (max-width: 520px) {
+      .skills-grid, .platforms-grid { grid-template-columns: 1fr; }
+      .hero { padding: 80px 20px 50px; }
+    }
+
+    /* 滚动显示动画 */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+    .reveal.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+  <!-- ============ 导航 ============ -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="#top" class="nav-brand" id="nav-brand">王依林 · Wood Wang</a>
+      <div class="nav-links">
+        <a href="#about">关于</a>
+        <a href="#skills">技能</a>
+        <a href="#projects">项目</a>
+        <a href="#platforms">平台</a>
+        <a href="#contact">联系</a>
+        <button class="edit-btn" onclick="openEditor()">✎ 编辑</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============ Hero ============ -->
+  <header class="hero" id="top">
+    <div class="hero-avatar">🏗️</div>
+    <h1 id="hero-name">王依林</h1>
+    <div class="role" id="hero-role">Wood Wang · AI Product Manager</div>
+    <p class="bio" id="hero-bio">欢迎来到我的个人主页。这里记录了我的项目、技能与想法——专注于 AI 产品的 0-1 落地，期待与你交流与合作。</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn btn-primary">联系我</a>
+      <a href="#projects" class="btn btn-ghost">查看项目 ›</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ 关于 ============ -->
+    <section class="section" id="about">
+      <div class="section-head reveal">
+        <span class="eyebrow">About Me</span>
+        <h2>关于我</h2>
+      </div>
+      <div class="about-card reveal">
+        <p><strong>王依林（Wood Wang）</strong>，AI 产品经理，城乡规划专业背景（2022–2026 · 北京城市学院）。</p>
+        <p>主导 <strong>3D 建筑 × AI 出图</strong>开源插件与 <strong>RAG 政策检索</strong>产品的 0-1 落地，打通"3D 建模 → 自动截图 → AI 出图"完整链路；曾在央企设计院实习，负责 AI 辅助设计模块的产品化推进。</p>
+        <p>我喜欢把复杂的问题拆解成简单的部分，并用产品与工程的方式去解决它们。这个主页是我在网络上的小小角落，欢迎常来看看。</p>
+      </div>
+    </section>
+
+    <!-- ============ 技能 ============ -->
+    <section class="section" id="skills">
+      <div class="section-head reveal">
+        <span class="eyebrow">Skills</span>
+        <h2>技能</h2>
+      </div>
+      <div class="skills-grid" id="skills-grid">
+        <div class="skill-tile reveal">
+          <div class="skill-icon">🤖</div>
+          <h3>AI 产品设计</h3>
+          <p>需求调研、PRD、0-1 落地，擅长把模糊需求拆解为可执行方案</p>
+        </div>
+        <div class="skill-tile reveal">
+          <div class="skill-icon">🧠</div>
+          <h3>大模型与 RAG</h3>
+          <p>LangChain、BGE、检索增强生成，双路召回与多 Agent 编排</p>
+        </div>
+        <div class="skill-tile reveal">
+          <div class="skill-icon">💻</div>
+          <h3>工程能力</h3>
+          <p>Python、aiohttp、Vue3 / TS、Node.js，能把想法做成可运行的产品</p>
+        </div>
+        <div class="skill-tile reveal">
+          <div class="skill-icon">🏗️</div>
+          <h3>3D 与设计</h3>
+          <p>3D 建模、GLB/STL/OBJ 导出、PBR 材质与光照、HDRI 环境</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 项目 ============ -->
+    <section class="section" id="projects">
+      <div class="section-head reveal">
+        <span class="eyebrow">Featured Projects</span>
+        <h2>项目</h2>
+      </div>
+      <div class="projects-grid">
+        <!-- 项目 1 -->
+        <article class="project-card reveal">
+          <div class="project-thumb">🏗️</div>
+          <h3>Small-Architecture-Exercise</h3>
+          <p class="desc">将 3D 建筑编辑器直接嵌入 ComfyUI 工作流的开源插件：节点内搭建墙体、楼板、门窗、家具与材质，运行工作流自动截取 3D 视口输出为图片，无缝对接 img2img、ControlNet，实现"建模即出图"。内置 145 个模型与 7 大类 PBR 材质，支持 GLB/STL/OBJ 导出。</p>
+          <div class="project-tags">
+            <span class="tag blue">3D</span><span class="tag blue">AI 工作流</span><span class="tag">开源 · MIT</span>
+          </div>
+          <div class="project-links">
+            <a class="btn btn-sm btn-ghost" href="https://github.com/wwyilin/Small-Architecture-Exercise" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+            <a class="btn btn-sm btn-ghost" href="https://github.com/wwyilin/Small-Architecture-Exercise#readme" target="_blank" rel="noopener">独立网页版（本地运行）→</a>
+          </div>
+        </article>
+        <!-- 项目 2 -->
+        <article class="project-card reveal">
+          <div class="project-thumb">🧬</div>
+          <h3>规策智源 PolicyGenius</h3>
+          <p class="desc">面向建筑、城乡规划、风景园林及文旅从业者的政策法规智能检索系统：BGE-M3 语义向量 + BM25 全文检索双路召回，RRF 融合排序，大模型带引用生成答案，核心理念"无出处不生成、有时效才权威"。核心政策命中召回率 ≥ 92%，端到端响应 ≤ 3.5 秒。</p>
+          <div class="project-tags">
+            <span class="tag blue">RAG</span><span class="tag blue">大模型</span><span class="tag">知识库</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 平台 ============ -->
+    <section class="section" id="platforms">
+      <div class="section-head reveal">
+        <span class="eyebrow">Platforms</span>
+        <h2>我的平台</h2>
+      </div>
+      <div class="platforms-grid">
+        <a class="platform-card reveal" href="https://github.com/wwyilin" target="_blank" rel="noopener">
+          <div class="pf-icon">⌥</div>
+          <div class="pf-name">GitHub</div>
+          <div class="pf-desc">github.com/wwyilin · 开源项目</div>
+        </a>
+        <a class="platform-card reveal" href="mailto:x3386347102@163.com">
+          <div class="pf-icon">✉️</div>
+          <div class="pf-name">邮箱</div>
+          <div class="pf-desc">x3386347102@163.com</div>
+        </a>
+        <a class="platform-card reveal" href="tel:18518366750">
+          <div class="pf-icon">📞</div>
+          <div class="pf-name">电话</div>
+          <div class="pf-desc">185 1836 6750</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ 联系 ============ -->
+    <section class="section" id="contact" style="padding-bottom: 40px;">
+      <div class="contact-card reveal">
+        <h3>联系我</h3>
+        <p>如果你想交流 AI 产品、3D×AI 或 RAG 相关话题，欢迎随时联系我。</p>
+        <div class="contact-row">
+          <a class="contact-item" href="mailto:x3386347102@163.com">✉️ x3386347102@163.com</a>
+          <a class="contact-item" href="https://github.com/wwyilin" target="_blank" rel="noopener">⌥ github.com/wwyilin</a>
+          <a class="contact-item" href="tel:18518366750">📞 185 1836 6750</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 <span id="foot-name">王依林</span> · Wood Wang · AI Product Manager</p>
+    <p style="margin-top: 6px;">用 ❤ 与 Apple 设计语言制作 · <a href="#top">回到顶部 ↑</a></p>
+  </footer>
+
+  <!-- ============ 编辑面板 ============ -->
+  <div class="modal" id="editor-modal">
+    <div class="modal-backdrop" onclick="closeEditor()"></div>
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>✎ 编辑内容</h3>
+        <button class="close" onclick="closeEditor()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label>名字（导航、标题、版权都会更新）</label>
+          <input type="text" id="f-name">
+        </div>
+        <div class="field">
+          <label>副标题</label>
+          <input type="text" id="f-role">
+        </div>
+        <div class="field">
+          <label>一句话简介</label>
+          <textarea id="f-bio"></textarea>
+        </div>
+        <div class="field">
+          <label>邮箱</label>
+          <input type="text" id="f-email">
+        </div>
+        <div class="field">
+          <label>电话</label>
+          <input type="text" id="f-phone">
+        </div>
+        <div class="field">
+          <label>GitHub 主页</label>
+          <input type="text" id="f-github">
+        </div>
+        <div class="field">
+          <label>关于我</label>
+          <p class="field-hint">每行一段，保存后自动更新页面</p>
+          <textarea id="f-about"></textarea>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <div class="left">
+          <button class="btn btn-sm btn-ghost" onclick="exportJSON()">导出 JSON</button>
+          <button class="btn btn-sm btn-ghost" onclick="document.getElementById('import-file').click()">导入 JSON</button>
+          <input type="file" id="import-file" accept=".json" style="display:none" onchange="importJSON(event)">
+          <button class="btn btn-sm btn-ghost" onclick="resetAll()">恢复默认</button>
+        </div>
+        <div class="right">
+          <button class="btn btn-sm btn-ghost" onclick="closeEditor()">取消</button>
+          <button class="btn btn-sm btn-primary" onclick="saveAll()">保存</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  /* ============================================================
+     数据（默认内容）· 可编辑后保存在 localStorage
+     ============================================================ */
+  const DEFAULT_DATA = {
+    name: "王依林",
+    role: "Wood Wang · AI Product Manager",
+    bio: "欢迎来到我的个人主页。这里记录了我的项目、技能与想法——专注于 AI 产品的 0-1 落地，期待与你交流与合作。",
+    email: "x3386347102@163.com",
+    phone: "18518366750",
+    github: "https://github.com/wwyilin",
+    about: [
+      "王依林（Wood Wang），AI 产品经理，城乡规划专业背景（2022–2026 · 北京城市学院）。",
+      "主导 3D 建筑 × AI 出图开源插件与 RAG 政策检索产品的 0-1 落地，打通\"3D 建模 → 自动截图 → AI 出图\"完整链路；曾在央企设计院实习，负责 AI 辅助设计模块的产品化推进。",
+      "我喜欢把复杂的问题拆解成简单的部分，并用产品与工程的方式去解决它们。这个主页是我在网络上的小小角落，欢迎常来看看。"
+    ]
+  };
+  const STORAGE_KEY = "wyl_homepage_data_v1";
+
+  function loadData() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return structuredClone(DEFAULT_DATA);
+      const d = JSON.parse(raw);
+      return { ...structuredClone(DEFAULT_DATA), ...d };
+    } catch (e) { return structuredClone(DEFAULT_DATA); }
+  }
+
+  /* ============================================================
+     渲染页面
+     ============================================================ */
+  function render() {
+    const d = loadData();
+    document.getElementById("nav-brand").textContent = d.name + " · Wood Wang";
+    document.getElementById("hero-name").textContent = d.name;
+    document.getElementById("hero-role").textContent = d.role;
+    document.getElementById("hero-bio").textContent = d.bio;
+    document.getElementById("foot-name").textContent = d.name;
+
+    // 关于
+    document.querySelector("#about .about-card").innerHTML =
+      d.about.map(p => `<p>${p}</p>`).join("");
+
+    // 邮箱 / 电话 / GitHub
+    document.querySelectorAll('a[href^="mailto:"]').forEach(a => {
+      a.href = "mailto:" + d.email;
+      a.textContent = "✉️ " + d.email;
+    });
+    document.querySelectorAll('a[href^="tel:"]').forEach(a => {
+      a.href = "tel:" + d.phone.replace(/\s/g, "");
+      a.textContent = "📞 " + d.phone;
+    });
+    const ghLinks = document.querySelectorAll('a[href*="github.com/"]');
+    ghLinks.forEach(a => { a.href = d.github; });
+    document.querySelectorAll(".pf-desc").forEach(el => {
+      if (el.textContent.includes("github.com")) el.textContent = d.github.replace("https://", "");
+    });
+  }
+
+  /* ============================================================
+     编辑面板
+     ============================================================ */
+  function openEditor() {
+    const d = loadData();
+    document.getElementById("f-name").value = d.name;
+    document.getElementById("f-role").value = d.role;
+    document.getElementById("f-bio").value = d.bio;
+    document.getElementById("f-email").value = d.email;
+    document.getElementById("f-phone").value = d.phone;
+    document.getElementById("f-github").value = d.github;
+    document.getElementById("f-about").value = d.about.join("\n");
+    document.getElementById("editor-modal").classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+  function closeEditor() {
+    document.getElementById("editor-modal").classList.remove("open");
+    document.body.style.overflow = "";
+  }
+  function saveAll() {
+    const data = {
+      name: document.getElementById("f-name").value.trim() || DEFAULT_DATA.name,
+      role: document.getElementById("f-role").value.trim(),
+      bio: document.getElementById("f-bio").value.trim(),
+      email: document.getElementById("f-email").value.trim(),
+      phone: document.getElementById("f-phone").value.trim(),
+      github: document.getElementById("f-github").value.trim(),
+      about: document.getElementById("f-about").value.split("\n").filter(l => l.trim())
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    render();
+    closeEditor();
+    alert("已保存！内容已更新并存入浏览器本地。");
+  }
+
+  /* 导出 / 导入 / 恢复 */
+  function exportJSON() {
+    const blob = new Blob([JSON.stringify(loadData(), null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "homepage-data.json";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+  function importJSON(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const d = JSON.parse(reader.result);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(d));
+        render();
+        closeEditor();
+        alert("导入成功！页面已更新。");
+      } catch (e) { alert("JSON 格式错误：" + e.message); }
+    };
+    reader.readAsText(file);
+    event.target.value = "";
+  }
+  function resetAll() {
+    if (confirm("确定恢复默认内容吗？你编辑的内容将被清除。")) {
+      localStorage.removeItem(STORAGE_KEY);
+      render();
+      closeEditor();
+    }
+  }
+
+  /* ============================================================
+     滚动显示动画 + 键盘关闭
+     ============================================================ */
+  document.addEventListener("DOMContentLoaded", () => {
+    render();
+
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeEditor(); });
+  });
+  </script>
+</body>
+</html>

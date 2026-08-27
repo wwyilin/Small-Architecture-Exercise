@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D 建筑编辑器 · Small Architecture Exercise</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏗️</text></svg>" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; overflow: hidden; background: #0a0f1c; font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+    #editor-frame { position: fixed; inset: 0; width: 100%; height: 100%; border: none; }
+
+    /* 右上角悬浮工具条（不遮挡编辑器主操作区） */
+    .floating-bar {
+      position: fixed;
+      top: 14px; right: 14px;
+      z-index: 9999;
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(10, 15, 28, .82);
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 999px;
+      padding: 6px 8px 6px 16px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .4);
+      font-size: 12.5px;
+      color: #e8edf7;
+      transition: opacity .2s;
+      opacity: .55;
+    }
+    .floating-bar:hover { opacity: 1; }
+    .floating-bar .bar-name { color: #9aa7bd; user-select: none; white-space: nowrap; }
+    .floating-bar a {
+      font-family: inherit;
+      font-size: 12.5px;
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(34, 211, 238, .4);
+      background: rgba(34, 211, 238, .12);
+      color: #22d3ee;
+      cursor: pointer;
+      transition: background .2s, color .2s;
+    }
+    .floating-bar a:hover { background: #22d3ee; color: #04121d; }
+
+    .loading-mask {
+      position: fixed; inset: 0; z-index: 9000;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+      background: #0a0f1c;
+      color: #9aa7bd; font-size: 14px;
+      transition: opacity .4s;
+    }
+    .loading-mask.hidden { opacity: 0; pointer-events: none; }
+    .spinner {
+      width: 44px; height: 44px;
+      border: 3px solid rgba(34, 211, 238, .15);
+      border-top-color: #22d3ee;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+  <div id="loading-mask" class="loading-mask">
+    <div class="spinner"></div>
+    <div>正在加载 3D 建筑编辑器…</div>
+  </div>
+
+  <iframe
+    id="editor-frame"
+    src="/pascal-editor/"
+    allow="clipboard-write; fullscreen"
+    title="3D 建筑编辑器"
+  ></iframe>
+
+  <div class="floating-bar" id="floating-bar" hidden>
+    <span class="bar-name">🏗️ 3D 建筑编辑器</span>
+    <a href="/">返回首页</a>
+  </div>
+
+  <script>
+    // 编辑器加载完成后淡出加载遮罩
+    const frame = document.getElementById('editor-frame');
+    const mask = document.getElementById('loading-mask');
+    const bar = document.getElementById('floating-bar');
+
+    function hideMask() {
+      mask.classList.add('hidden');
+      bar.hidden = false;
+    }
+    frame.addEventListener('load', () => setTimeout(hideMask, 400));
+    // 兜底：10 秒后无论是否加载完成都显示工具条
+    setTimeout(hideMask, 10000);
+  </script>
+</body>
+</html>

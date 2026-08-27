@@ -1,0 +1,24 @@
+# 火山引擎 veFaaS 本地配置（含密钥，勿提交）
+.vefaas/
+
+# Node
+node_modules/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# 输出文件 / 构建产物
+output/
+dist/
+build/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 日志
+*.log
